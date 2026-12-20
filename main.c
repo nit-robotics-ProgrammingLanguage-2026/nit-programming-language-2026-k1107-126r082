@@ -1,22 +1,33 @@
+
 #include <stdio.h>
 
 int main(void)
 {
-    FILE *fp = fopen("sample.bin", "rb");
-    if (fp == NULL)
+    unsigned char data[1024];
+    int index;
+    size_t size;
+
+    FILE *file = fopen("sample.bin", "rb");
+
+    if (file == NULL)
     {
-        printf("NG\n");
+        puts("NG");
         return 0;
     }
 
-    unsigned char buf[1024];
-    int size = (int)fread(buf, sizeof(unsigned char), 1024, fp);
-    fclose(fp);
+    size = fread(data, 1, sizeof(data), file);
+    fclose(file);
 
-    int idx;
-    if (scanf("%d", &idx) != 1) return 0;
+    if (scanf("%d", &index) != 1)
+        return 0;
 
-    /* TODO: 0 <= idx && idx < size なら %02x で出力、範囲外なら NG を出力 */
+    if (index < 0 || (size_t)index >= size)
+    {
+        puts("NG");
+        return 0;
+    }
+
+    printf("%02x\n", (unsigned int)data[index]);
 
     return 0;
 }
